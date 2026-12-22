@@ -1,0 +1,35 @@
+title: Tool Calls
+about: 'The tools an agent called in a run, as which agent user, and whether they went through.'
+access: admin
+channels:
+  - screen
+  #- api
+  #- mcp
+openRecord:
+  as: show
+scopes:
+  - field: ai_run_id
+defaultSort:
+  field: created_at
+  direction: asc
+columns:
+  - field: created_at
+    label: Time
+    type: datetime
+  - field: tool
+    recordTitle: true
+    label: Tool
+  - field: user_name
+    label: Agent user
+  - field: status
+    label: Status
+    type: badge
+    options:
+      - value: ok
+        label: OK
+        color: green
+      - value: error
+        label: Error
+        color: red
+  - field: message
+    label: Message

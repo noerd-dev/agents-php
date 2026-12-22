@@ -1,0 +1,65 @@
+title: AI Usage
+about: 'One call of an AI agent in the tenant: agent, provider, model, status, tokens and cost.'
+access: admin
+openRecord:
+  as: show
+channels:
+  - screen
+  #- api
+  - mcp
+defaultSort:
+  field: started_at
+  direction: desc
+searchableColumns:
+  - agent
+  - model
+filters:
+  - label: Status
+    field: status
+    type: picklist
+    options:
+      - value: completed
+        label: Completed
+      - value: failed
+        label: Failed
+      - value: running
+        label: Running
+  - label: From
+    field: started_from
+    type: dateFrom
+  - label: Until
+    field: started_until
+    type: dateUntil
+  - field: agent
+    label: Agent
+    options:
+      picklist: aiRunAgents
+columns:
+  - field: started_at
+    label: Started
+    type: datetime
+  - field: agent
+    label: Agent
+  - field: provider
+    label: Provider
+  - field: model
+    label: Model
+  - field: user_name
+    label: User
+  - field: status
+    label: Status
+    type: badge
+    options:
+      - value: completed
+        label: Completed
+      - value: failed
+        label: Failed
+      - value: running
+        label: Running
+  - field: total_tokens
+    label: Tokens
+    type: number
+  - field: cost_usd
+    label: Cost
+    type: number
+    cell: aiCost

@@ -1,0 +1,4 @@
+access: admin
+channels:
+  - screen
+  - mcp

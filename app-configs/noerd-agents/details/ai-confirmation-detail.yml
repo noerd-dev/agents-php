@@ -1,0 +1,55 @@
+title: AI Confirmation
+description: ''
+access: members
+channels:
+  - screen
+  #- api
+  - mcp
+fields:
+  - field: type_label
+    label: Action
+    type: text
+    readOnly: true
+    show: false
+  - field: proposal
+    label: Proposal
+    type: text
+    readOnly: true
+    show: false
+  - field: source_label
+    label: Source
+    type: text
+    readOnly: true
+    show: false
+  - field: decision
+    label: Status
+    type: text
+    readOnly: true
+    show: false
+  - field: details
+    label: Details
+    type: map
+    readOnly: true
+    show: false
+  - field: record
+    label: Proposed values
+    type: map
+    readOnly: true
+    show: false
+  - field: error
+    label: Error
+    type: text
+    readOnly: true
+    show: false
+  - field: review_url
+    label: Review
+    type: text
+    readOnly: true
+    show: false
+actions:
+  - label: Approve
+    icon: check
+    dialog: approve_ai_confirmation
+  - label: Reject
+    icon: x
+    action: reject_ai_confirmation

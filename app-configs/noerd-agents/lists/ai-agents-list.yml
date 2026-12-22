@@ -1,0 +1,19 @@
+title: AI Agents
+about: 'The agents of the installation that work with records, and the agent user each acts as in the tenant.'
+access: admin
+channels:
+  - screen
+  #- api
+  #- mcp
+defaultSort:
+  field: agent
+  direction: asc
+actions:
+  - label: New
+    route: noerd-agents.ai-agents.create
+    icon: plus
+columns:
+  - field: agent_label
+    label: Agent
+  - field: user_name
+    label: Agent user

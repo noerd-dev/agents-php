@@ -1,0 +1,43 @@
+title: Tool Call
+description: ''
+access: admin
+channels:
+  - screen
+  #- api
+  #- mcp
+fields:
+  - field: created_at
+    label: Time
+    type: datetime
+    readOnly: true
+    span: 6
+  - field: tool
+    label: Tool
+    type: text
+    readOnly: true
+    span: 6
+  - field: user_name
+    label: Agent user
+    type: text
+    readOnly: true
+    span: 6
+  - field: status
+    label: Status
+    type: select
+    readOnly: true
+    span: 6
+    options:
+      - value: ok
+        label: OK
+      - value: error
+        label: Error
+  - field: message
+    label: Message
+    type: textarea
+    readOnly: true
+    span: 12
+  - field: arguments_json
+    label: Arguments
+    type: textarea
+    readOnly: true
+    span: 12

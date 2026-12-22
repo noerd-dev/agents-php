@@ -1,0 +1,65 @@
+title: AI Run
+description: ''
+access: admin
+channels:
+  - screen
+  #- api
+  - mcp
+relations:
+  - key: tool_calls
+    label: Tool Calls
+    icon: wrench
+    relation: toolCalls
+    route: noerd-agents.ai-tool-calls.index
+    arguments:
+      ai_run_id: $modelId
+fields:
+  - field: agent
+    label: Agent
+    type: text
+    span: 6
+    readOnly: true
+  - field: status
+    label: Status
+    type: select
+    span: 6
+    readOnly: true
+    options:
+      - value: completed
+        label: Completed
+      - value: failed
+        label: Failed
+      - value: running
+        label: Running
+  - field: provider
+    label: Provider
+    type: text
+    span: 6
+    readOnly: true
+  - field: model
+    label: Model
+    type: text
+    span: 6
+    readOnly: true
+  - field: started_at
+    label: Started
+    type: datetime
+    span: 6
+    readOnly: true
+  - field: finished_at
+    label: Finished
+    type: datetime
+    span: 6
+    readOnly: true
+  - field: user_name
+    label: User
+    type: text
+    span: 6
+  - field: total_tokens
+    label: Tokens
+    type: number
+    span: 3
+  - field: cost_usd
+    label: Cost
+    type: aiCost
+    span: 3

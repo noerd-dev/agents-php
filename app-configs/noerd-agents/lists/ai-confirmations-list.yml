@@ -1,0 +1,56 @@
+title: AI Confirmations
+about: 'A change an AI agent proposed and a person decides: approve it (applied by the handler of its type) or reject it.'
+access: members
+channels:
+  - screen
+  #- api
+  - mcp
+scopes:
+  - field: scope
+    optional: true
+openRecord:
+  url: $review_url
+  in: modal
+defaultSort:
+  field: depends_on_id
+  direction: asc
+searchableColumns:
+  - summary
+filters:
+  - field: confirmation_status
+    label: Status
+    default: pending
+    options:
+      - value: pending
+        label: Pending
+      - value: all
+        label: All
+      - value: approved
+        label: Approved
+      - value: rejected
+        label: Rejected
+columns:
+  - field: created_at
+    label: Proposed
+    type: date
+  - field: type_label
+    label: Action
+  - field: proposal
+    label: Proposal
+  - field: source_label
+    label: Source
+  - field: decision
+    label: Status
+    type: badge
+    options:
+      - value: pending
+        label: Pending
+      - value: approved
+        label: Approved
+      - value: approved_auto
+        label: Applied automatically
+      - value: rejected
+        label: Rejected
+  - field: review_url
+    label: Review
+    show: false

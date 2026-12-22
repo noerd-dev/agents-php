@@ -1,0 +1,26 @@
+title: AI Agent
+description: 'The agent acts as this user: with its permissions, and the change history names it. Only accounts created as an AI agent (Setup → Users) are offered.'
+access: admin
+channels:
+  - screen
+  #- api
+  #- mcp
+fields:
+  - field: agent
+    label: Agent
+    type: select
+    options:
+      picklist: aiAgents
+    required: true
+    span: 6
+  - field: noerd_user_id
+    label: Agent user
+    type: select
+    options:
+      picklist: aiAgentUsers
+    span: 6
+  - field: tools
+    label: Tools
+    type: textarea
+    readOnly: true
+    helpText: What the agent gets in this tenant — the agent channel of the YAML, its registration and the permissions of the agent user together.

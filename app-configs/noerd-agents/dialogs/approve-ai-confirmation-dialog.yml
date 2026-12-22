@@ -1,0 +1,8 @@
+title: Approve proposal
+channels:
+  - screen
+  - mcp
+fields:
+  - field: record
+    type: map
+    description: 'The reviewed values of the form, by field name. Left out: the proposal as it stands.'

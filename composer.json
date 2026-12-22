@@ -1,0 +1,58 @@
+{
+    "name": "noerd/agents-php",
+    "description": "AI run logging, budgets, human-in-the-loop confirmations and agents with record tools for noerd/framework applications.",
+    "type": "library",
+    "license": "MIT",
+    "keywords": [
+        "laravel",
+        "noerd",
+        "ai",
+        "agents",
+        "laravel-ai"
+    ],
+    "homepage": "https://noerd.dev",
+    "support": {
+        "issues": "https://github.com/noerd-dev/agents-php/issues",
+        "source": "https://github.com/noerd-dev/agents-php"
+    },
+    "require": {
+        "php": "^8.5",
+        "laravel/ai": "^1.0",
+        "laravel/framework": "^13.0",
+        "laravel/mcp": "^1.1",
+        "noerd/mcp-php": "^0.2",
+        "noerd/framework": "^0.2"
+    },
+    "require-dev": {
+        "orchestra/testbench": "^11.1",
+        "pestphp/pest": "^4.0 || ^5.0",
+        "laravel/pint": "^1.18"
+    },
+    "autoload": {
+        "psr-4": {
+            "Noerd\\Agents\\": "src/",
+            "Noerd\\Agents\\Database\\Factories\\": "database/factories/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Noerd\\Agents\\Tests\\": "tests/"
+        }
+    },
+    "config": {
+        "allow-plugins": {
+            "pestphp/pest-plugin": true
+        }
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "Noerd\\Agents\\Providers\\NoerdAgentsServiceProvider"
+            ]
+        },
+        "branch-alias": {
+            "dev-main": "0.2.x-dev"
+        }
+    },
+    "minimum-stability": "stable"
+}
