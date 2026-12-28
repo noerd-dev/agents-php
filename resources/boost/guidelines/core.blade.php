@@ -68,8 +68,8 @@ come from the `noerd/framework` guideline — this block only adds what is speci
   request above its `above` prompt tokens) and returns `null` for unknown combinations.
   `AiPricing::charge()` — what the logger stores in `cost_usd` — falls back to
   `noerd-agents.pricing.fallback` for a model missing from the table and logs a warning, so an
-  unknown model never runs for free against the budget. A project names only its own or
-  deviating prices in its config; a price of the package comes from the provider's price page
+  unknown model never runs for free against the budget; a model of a provider with the driver `ollama` costs
+  nothing unless the project names a price. A project names only its own or deviating prices in its config; a price of the package comes from the provider's price page
 - `php artisan noerd-agents:recalculate-ai-costs [--since=Y-m-d] [--all]` prices usages stored
   without a cost (default: the current month)
 - `php artisan noerd-agents:prune-tool-calls [--days=]` deletes logged tool calls older than
