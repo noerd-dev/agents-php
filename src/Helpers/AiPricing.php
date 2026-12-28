@@ -46,6 +46,11 @@ class AiPricing
             return $cost;
         }
 
+        // A model on the own hardware is billed by nobody, unless the project names a price.
+        if ($provider !== null && (config('ai.providers')[$provider]['driver'] ?? null) === 'ollama') {
+            return 0.0;
+        }
+
         $fallback = config('noerd-agents.pricing.fallback');
 
         if (! is_array($fallback) || ! isset($fallback['input'], $fallback['output'])) {

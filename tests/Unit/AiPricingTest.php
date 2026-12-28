@@ -65,6 +65,18 @@ it('charges the fallback price for a model missing from the table', function ():
         ->and(AiPricing::charge('zz', 'zz-model', 1_000_000, 0))->toBe(1.0);
 });
 
+it('charges nothing for a local Ollama model unless the project names a price', function (): void {
+    config([
+        'ai.providers.zz-local' => ['driver' => 'ollama'],
+        'ai.providers.zz-cloud' => ['driver' => 'openai'],
+        'noerd-agents.pricing.models.zz-local' => ['zz-priced' => ['input' => 1.0, 'output' => 4.0]],
+    ]);
+
+    expect(AiPricing::charge('zz-local', 'any-model', 1_000_000, 1_000_000))->toBe(0.0)
+        ->and(AiPricing::charge('zz-local', 'zz-priced', 1_000_000, 0))->toBe(1.0)
+        ->and(AiPricing::charge('zz-cloud', 'any-model', 1_000_000, 0))->toBe(10.0);
+});
+
 it('charges the fee of every call of a priced provider tool', function (): void {
     config(['noerd-agents.pricing.tools.zz' => ['web_search' => 0.01]]);
 
