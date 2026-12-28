@@ -40,7 +40,8 @@ return [
     |
     | The package ships the prices of the common models. Name only your own here:
     | a further model or another price, in USD per 1,000,000 tokens, by provider
-    | and model id. A model without a price is charged the fallback price.
+    | and model id. A model without a price is charged the fallback price, a
+    | local one (driver "ollama") nothing.
     |
     */
 

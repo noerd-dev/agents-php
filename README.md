@@ -131,7 +131,8 @@ different there:
 ],
 ```
 
-A dated id has the price of its base id. A model without a price is charged the fallback price and named in the log.
+A dated id has the price of its base id. A model without a price is charged the fallback price and named in the log;
+of a provider with the driver `ollama` it costs nothing.
 
 `noerd-agents:set-limit` gives one tenant a budget of its own, no limit, or the default again:
 
